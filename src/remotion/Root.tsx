@@ -7,8 +7,13 @@ import {
   VIDEO_FPS,
   VIDEO_HEIGHT,
   VIDEO_WIDTH,
+  defaultProductVideoProps,
+  PRODUCT_VIDEO_DURATION,
+  PRODUCT_VIDEO_WIDTH,
+  PRODUCT_VIDEO_HEIGHT,
 } from "../../types/constants";
 import { NextLogo } from "./MyComp/NextLogo";
+import { ProductVideo } from "./ProductVideo/ProductVideo";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -32,6 +37,15 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           outProgress: 0,
         }}
+      />
+      <Composition
+        id="ProductVideo"
+        component={ProductVideo}
+        durationInFrames={PRODUCT_VIDEO_DURATION}
+        fps={VIDEO_FPS}
+        width={PRODUCT_VIDEO_WIDTH}
+        height={PRODUCT_VIDEO_HEIGHT}
+        defaultProps={defaultProductVideoProps}
       />
     </>
   );
